@@ -1,0 +1,29 @@
+html, body {
+  height: 100vh;
+  height: calc(var(--vh, 1vh) * 100);
+}
+
+body {
+  color: white; /* Sets the font color to white */
+  background-color: black; /* Optional: Set background color to black for contrast */
+}
+
+html {
+  text-align: center;
+}
+
+a {
+  color: white; /* Sets the hyperlink color to white */
+  text-decoration: none; /* Optional: Removes underline */
+}
+
+a:hover {
+  color: lightgray; /* Optional: Changes color when hovered */
+}
+
+.p1 {
+  font-family: Arial, Helvetica, sans-serif, monospace, sans-serif;
+  text-align: center;
+  margin: 100px auto;
+  
+}
