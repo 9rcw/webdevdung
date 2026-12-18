@@ -1,15 +1,666 @@
+
 <!DOCTYPE html>
 <html lang="en">
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, height=device-height, initial-scale=1">
-<link rel="stylesheet" href="style.css">
-
 <head>
-    <title>g r c w</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>grcw.cz</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #050505;
+  font-family: Arial, sans-serif;
+}
+
+/* HEADER */
+
+header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding: 25px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 20;
+  pointer-events: none;
+}
+
+header h1 {
+  font-family: 'W95FA', sans-serif;
+  font-size: 42px;
+  font-weight: normal;
+  color: #fff;
+  letter-spacing: 0;
+  margin: 0;
+}
+
+/* SWAN */
+
+.flight {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: min(360px, 78vw);
+  aspect-ratio: 360 / 300;
+  z-index: 5;
+  pointer-events: none;
+  perspective: 850px;
+  will-change: left, top;
+}
+
+#swanOrientation {
+  width: 100%;
+  height: 100%;
+  transform-origin: center center;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.bird {
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  animation: glide 5s ease-in-out infinite;
+}
+
+.swan {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter:
+    drop-shadow(12px 20px 12px #ff001522)
+    drop-shadow(0 0 8px #ff001510);
+}
+
+#swanArtwork {
+  transform-box: view-box;
+  transform-origin: center;
+  transition: transform 450ms ease-in-out;
+  transform-style: preserve-3d;
+}
+
+.wing {
+  transform-origin: 180px 157px;
+  transform-box: view-box;
+  animation: flap 3.5s ease-in-out infinite;
+}
+
+#swanHead {
+  transform-box: view-box;
+  will-change: transform;
+}
+
+/* ANIMATIONS */
+
+@keyframes flap {
+  0%, 100% {
+    transform: rotateX(0deg);
+  }
+
+  50% {
+    transform: rotateX(-15deg);
+  }
+}
+
+@keyframes glide {
+  0%, 100% {
+    transform: rotateZ(-1deg);
+  }
+
+  50% {
+    transform: rotateZ(1deg);
+  }
+}
+
+/* CUSTOM CURSOR */
+
+@media (pointer: fine) {
+  body {
+    cursor: none;
+  }
+}
+
+/* Glowing red dot */
+
+#customCursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 8px;
+  height: 8px;
+  background: #ff303f;
+  border: none;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+  opacity: 0;
+  transition: opacity 180ms ease;
+  box-shadow:
+    0 0 5px #ff303f,
+    0 0 12px #ff303f,
+    0 0 22px rgba(255, 48, 63, 0.8);
+}
+
+/* CURSOR STATUS */
+
+#cursorStatus {
+  position: fixed;
+  bottom: 22px;
+  right: 25px;
+  z-index: 30;
+  color: #777;
+  font-family: W95FA, monospace;
+  font-size: 12px;
+  letter-spacing: 1px;
+  pointer-events: none;
+  transition: color 200ms ease;
+}
+
+#cursorStatus.present {
+  color: #ff303f;
+}
+
+@media (pointer: coarse) {
+  #customCursor {
+    display: none;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+  header {
+    padding: 20px;
+  }
+
+  header h1 {
+    font-size: 34px;
+  }
+
+  #cursorStatus {
+    bottom: 15px;
+    right: 15px;
+    font-size: 10px;
+  }
+}
+</style>
 </head>
 
-<section class="p1" style="max-width:1920px">
-<h1>g r c w . c z</h1>
-<a>2 0 2 5</a>
+<body>
 
+<header>
+  <h1>grcw.cz</h1>
+</header>
+
+<!-- CUSTOM CURSOR -->
+
+<div id="customCursor"></div>
+
+<!-- CURSOR STATUS -->
+
+<div id="cursorStatus" class="not-present">
+  CURSOR STATUS: NOT PRESENT
+</div>
+
+<!-- SWAN -->
+
+<div class="flight" id="flight">
+  <div id="swanOrientation">
+    <div class="bird">
+
+      <svg class="swan" viewBox="0 0 360 300"
+           xmlns="http://www.w3.org/2000/svg">
+
+        <defs>
+          <linearGradient id="paper" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#ff5555"/>
+            <stop offset="50%" stop-color="#e00020"/>
+            <stop offset="100%" stop-color="#850014"/>
+          </linearGradient>
+
+          <linearGradient id="shadow" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#ff303f"/>
+            <stop offset="100%" stop-color="#780010"/>
+          </linearGradient>
+
+          <linearGradient id="darkfold" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#b90020"/>
+            <stop offset="100%" stop-color="#430008"/>
+          </linearGradient>
+        </defs>
+
+        <g id="swanArtwork">
+
+          <!-- Tail -->
+          <polygon points="95,171 30,133 76,185" fill="#850014"/>
+          <polygon points="95,171 30,133 64,202" fill="#c90020"/>
+
+          <!-- Body -->
+          <polygon points="65,193 150,135 245,165 181,226" fill="url(#paper)"/>
+          <polygon points="65,193 150,135 137,218" fill="#c90020"/>
+          <polygon points="150,135 245,165 137,218" fill="#f01832"/>
+          <polygon points="137,218 245,165 181,226" fill="url(#shadow)"/>
+          <polygon points="65,193 137,218 181,226 101,230" fill="#850014"/>
+
+          <!-- Wing -->
+          <g class="wing">
+            <polygon points="130,157 174,25 224,145" fill="#ff4050"/>
+            <polygon points="174,25 262,111 224,145" fill="#a90019"/>
+            <polygon points="130,157 174,25 190,152" fill="#f01832"/>
+            <polygon points="190,152 174,25 262,111" fill="#850014"/>
+            <polygon points="130,157 190,152 150,194" fill="#ff303f"/>
+            <polygon points="190,152 262,111 224,145" fill="#c90020"/>
+          </g>
+
+          <!-- Static neck -->
+          <polygon points="211,158 244,111 259,46 279,8 296,16 279,65 271,119 244,179"
+                   fill="url(#paper)"/>
+          <polygon points="244,179 271,119 279,65 267,116 232,163"
+                   fill="url(#darkfold)"/>
+          <polygon points="259,46 279,8 296,16 279,65" fill="#ff4050"/>
+
+          <!-- Moving head -->
+          <g id="swanHead">
+            <polygon points="279,8 298,3 310,12 296,23" fill="#f01832"/>
+            <polygon points="298,3 327,8 310,17 296,23" fill="#65000d"/>
+            <polygon points="298,3 327,8 310,12" fill="#b90020"/>
+            <circle cx="291" cy="11" r="1.8" fill="#fff"/>
+          </g>
+
+          <!-- Fold lines -->
+          <g fill="none" stroke="#430008" stroke-width="0.8" opacity=".55">
+            <path d="M150 135 L190 152 L137 218"/>
+            <path d="M174 25 L190 152"/>
+            <path d="M262 111 L190 152"/>
+            <path d="M211 158 L244 111"/>
+            <path d="M244 179 L279 65"/>
+          </g>
+
+        </g>
+      </svg>
+
+    </div>
+  </div>
+</div>
+
+<!-- SWAN MOVEMENT SCRIPT -->
+
+<script>
+const swan = document.getElementById("flight");
+const orientation = document.getElementById("swanOrientation");
+const artwork = document.getElementById("swanArtwork");
+const swanHead = document.getElementById("swanHead");
+
+let x = 100;
+let y = 180;
+
+let vx = 0;
+let vy = 0;
+
+let mouseX = null;
+let mouseY = null;
+
+let lastTime = 0;
+let headRotation = 0;
+let facing = 1;
+
+/* 3D ROTATION STATE */
+
+let pitch = 0;
+let roll = 0;
+let yaw = 0;
+
+let verticalBob = 0;
+let bobTime = 0;
+
+/* WANDERING MOVEMENT */
+
+const isMobile = window.matchMedia("(pointer: coarse)").matches;
+
+const idleMinSpeed = isMobile ? 30 : 75;
+const idleMaxSpeed = isMobile ? 48 : 115;
+
+let wanderX = Math.random() * 2 - 1;
+let wanderY = Math.random() * 2 - 1;
+let wanderSpeed = idleMinSpeed;
+let nextWanderChange = 0;
+
+const maxSpeed = 150;
+const cursorStrength = 100;
+
+const clamp = (value, min, max) =>
+  Math.max(min, Math.min(max, value));
+
+function chooseWanderDirection(time) {
+  const angle = Math.random() * Math.PI * 2;
+
+  wanderX = Math.cos(angle);
+  wanderY = Math.sin(angle);
+
+  wanderSpeed =
+    idleMinSpeed +
+    Math.random() * (idleMaxSpeed - idleMinSpeed);
+
+  nextWanderChange =
+    time + 3000 + Math.random() * 3500;
+}
+
+/* CURSOR TRACKING */
+
+window.addEventListener("pointermove", (event) => {
+  if (
+    event.pointerType === "mouse" ||
+    event.pointerType === "pen"
+  ) {
+    mouseX = event.clientX;
+    mouseY = event.clientY;
+  }
+});
+
+document.addEventListener("pointerleave", () => {
+  mouseX = null;
+  mouseY = null;
+});
+
+/* ANIMATION */
+
+function animate(time) {
+  if (!lastTime) {
+    lastTime = time;
+    chooseWanderDirection(time);
+  }
+
+  const dt = Math.min((time - lastTime) / 1000, 0.04);
+  lastTime = time;
+
+  const width = swan.offsetWidth;
+  const height = swan.offsetHeight;
+
+  const scaleX = width / 360;
+  const scaleY = height / 300;
+
+  const maxX = Math.max(0, window.innerWidth - width);
+  const maxY = Math.max(0, window.innerHeight - height);
+
+  const cursorActive =
+    mouseX !== null && mouseY !== null;
+
+  let dx = 0;
+  let dy = 0;
+
+  if (cursorActive) {
+
+    const centerX = x + width / 2;
+    const centerY = y + height / 2;
+
+    dx = mouseX - centerX;
+    dy = mouseY - centerY;
+
+    const distance = Math.hypot(dx, dy);
+
+    /* Cursor attraction */
+    if (distance > 10) {
+      const pull = Math.min(distance / 300, 1);
+
+      vx += (dx / distance) * cursorStrength * pull * dt;
+      vy += (dy / distance) * cursorStrength * pull * dt;
+    }
+
+    /* Facing direction */
+    if (dx > 20 && facing !== 1) {
+      facing = 1;
+      artwork.style.transform = "scaleX(1)";
+    } else if (dx < -20 && facing !== -1) {
+      facing = -1;
+      artwork.style.transform = "scaleX(-1)";
+    }
+
+    /* Head tracking */
+    const pivotX =
+      x + (facing === 1 ? 279 : 81) * scaleX;
+
+    const pivotY = y + 8 * scaleY;
+
+    const headDX =
+      ((mouseX - pivotX) / scaleX) * facing;
+
+    const headDY =
+      (mouseY - pivotY) / scaleY;
+
+    const headAngle =
+      Math.atan2(headDY, headDX) * 180 / Math.PI;
+
+    const targetHeadRotation = clamp(headAngle, -45, 45);
+
+    headRotation +=
+      (targetHeadRotation - headRotation) *
+      Math.min(1, dt * 7);
+
+  } else {
+
+    /* AUTONOMOUS WANDERING */
+
+    if (time >= nextWanderChange) {
+      chooseWanderDirection(time);
+    }
+
+    const targetVX = wanderX * wanderSpeed;
+    const targetVY = wanderY * wanderSpeed;
+
+    const steering = Math.min(1, dt * 0.8);
+
+    vx += (targetVX - vx) * steering;
+    vy += (targetVY - vy) * steering;
+
+    /* Face direction of travel */
+    if (vx > 5 && facing !== 1) {
+      facing = 1;
+      artwork.style.transform = "scaleX(1)";
+    } else if (vx < -5 && facing !== -1) {
+      facing = -1;
+      artwork.style.transform = "scaleX(-1)";
+    }
+
+    headRotation +=
+      (0 - headRotation) * Math.min(1, dt * 3);
+  }
+
+  /* Apply head movement */
+  swanHead.setAttribute(
+    "transform",
+    `rotate(${headRotation} 279 8)`
+  );
+
+  /* SPEED LIMIT */
+
+  const speed = Math.hypot(vx, vy);
+
+  if (speed > maxSpeed) {
+    vx = (vx / speed) * maxSpeed;
+    vy = (vy / speed) * maxSpeed;
+  }
+
+  /* MOVEMENT */
+
+  x += vx * dt;
+  y += vy * dt;
+
+  /* Bounce off walls */
+
+  if (x <= 0) {
+    x = 0;
+    vx = Math.abs(vx);
+    wanderX = Math.abs(wanderX);
+  }
+
+  if (x >= maxX) {
+    x = maxX;
+    vx = -Math.abs(vx);
+    wanderX = -Math.abs(wanderX);
+  }
+
+  if (y <= 0) {
+    y = 0;
+    vy = Math.abs(vy);
+    wanderY = Math.abs(wanderY);
+  }
+
+  if (y >= maxY) {
+    y = maxY;
+    vy = -Math.abs(vy);
+    wanderY = -Math.abs(wanderY);
+  }
+
+  /* NATURAL 3D FLIGHT */
+
+  const velocityX = vx;
+  const velocityY = vy;
+
+  const targetPitch = clamp(-velocityY * 0.20, -18, 18);
+
+  const targetRoll = clamp(
+    -velocityX * 0.16,
+    -22,
+    22
+  );
+
+  const targetYaw = facing === 1 ? -9 : 9;
+
+  const rotationSmooth = Math.min(1, dt * 2.2);
+
+  pitch += (targetPitch - pitch) * rotationSmooth;
+  roll += (targetRoll - roll) * rotationSmooth;
+  yaw += (targetYaw - yaw) * rotationSmooth;
+
+  /* Gentle floating movement */
+
+  bobTime += dt * 1.5;
+
+  verticalBob = Math.sin(bobTime) * 4;
+
+  /* Apply position */
+
+  swan.style.left = x + "px";
+  swan.style.top = (y + verticalBob) + "px";
+
+  /* Apply 3D transforms */
+
+  orientation.style.transform = `
+    rotateX(${pitch}deg)
+    rotateY(${yaw}deg)
+    rotateZ(${roll}deg)
+  `;
+
+  requestAnimationFrame(animate);
+}
+
+/* START */
+
+function start() {
+  x = Math.random() *
+    Math.max(0, window.innerWidth - swan.offsetWidth);
+
+  y = Math.random() *
+    Math.max(0, window.innerHeight - swan.offsetHeight);
+
+  chooseWanderDirection(0);
+
+  requestAnimationFrame(animate);
+}
+
+window.addEventListener("resize", () => {
+  x = Math.min(x, Math.max(0, window.innerWidth - swan.offsetWidth));
+  y = Math.min(y, Math.max(0, window.innerHeight - swan.offsetHeight));
+});
+
+start();
+</script>
+
+<!-- CUSTOM CURSOR SCRIPT -->
+
+<script>
+const customCursor = document.getElementById("customCursor");
+const cursorStatus = document.getElementById("cursorStatus");
+
+let cursorVisible = false;
+
+window.addEventListener("pointermove", (event) => {
+  if (
+    event.pointerType !== "mouse" &&
+    event.pointerType !== "pen"
+  ) {
+    return;
+  }
+
+  customCursor.style.left = event.clientX + "px";
+  customCursor.style.top = event.clientY + "px";
+
+  if (!cursorVisible) {
+    cursorVisible = true;
+    customCursor.style.opacity = "1";
+  }
+
+  cursorStatus.textContent = "CURSOR STATUS: PRESENT";
+  cursorStatus.classList.add("present");
+  cursorStatus.classList.remove("not-present");
+});
+
+document.addEventListener("pointerleave", () => {
+  cursorVisible = false;
+  customCursor.style.opacity = "0";
+
+  cursorStatus.textContent = "CURSOR STATUS: NOT PRESENT";
+  cursorStatus.classList.remove("present");
+  cursorStatus.classList.add("not-present");
+});
+
+document.addEventListener("pointerenter", (event) => {
+  if (
+    event.pointerType !== "mouse" &&
+    event.pointerType !== "pen"
+  ) {
+    return;
+  }
+
+  cursorStatus.textContent = "CURSOR STATUS: PRESENT";
+  cursorStatus.classList.add("present");
+  cursorStatus.classList.remove("not-present");
+});
+</script>
+
+<!-- WINDOWS 95 FONT -->
+
+<script>
+const w95Font = new FontFace(
+  'W95FA',
+  'url("./W95FA.otf")'
+);
+
+w95Font.load().then((font) => {
+  document.fonts.add(font);
+
+  document.querySelectorAll('html, body, header h1, #cursorStatus').forEach((element) => {
+    element.style.fontFamily = 'W95FA, sans-serif';
+  });
+
+  console.log('W95FA loaded successfully!');
+}).catch((error) => {
+  console.error('Could not load W95FA:', error);
+});
+</script>
+
+</body>
 </html>
